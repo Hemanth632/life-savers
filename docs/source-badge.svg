@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="40" viewBox="0 0 224 40" role="img">
+  <title>View Life Savers source</title>
+  <rect x="1" y="1" width="222" height="38" rx="9" fill="#2b1c27" stroke="#754456"/>
+  <rect x="7" y="7" width="28" height="26" rx="7" fill="#c72b46"/>
+  <path d="M21 10c-3 5-8 9-8 14a8 8 0 0 0 16 0c0-5-5-9-8-14Z" fill="#ffe2e5"/>
+  <path d="M15 23h4l2-4 3 7 2-3h3" fill="none" stroke="#a71f3b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="25" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#fff1f1">View Life Savers source</text>
+  <path d="M207 15h6v6m0-6-8 8" fill="none" stroke="#f58b9e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
