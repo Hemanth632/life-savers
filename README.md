@@ -1,8 +1,8 @@
 # Life Savers
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./docs/showcase-mobile.svg">
-  <img src="./docs/showcase.svg" width="100%" alt="Life Savers illustrated walkthrough of the overview, donor directory and appointments.">
+  <source media="(max-width: 600px)" srcset="./docs/showcase-preview-mobile.svg">
+  <img src="./docs/showcase-preview.svg" width="100%" alt="Life Savers illustrated workspace overview.">
 </picture>
 
 A local blood-donation coordination workspace built from the Life Savers software engineering brief. It brings donor registration, recipient references, hospital requests, donation-center discovery and visit history together in a responsive interface.

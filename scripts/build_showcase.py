@@ -90,31 +90,12 @@ def frame(scene):
     return "".join(s)
 
 
-STYLE = """
-text{font-family:Arial,Helvetica,sans-serif}
-.scene1,.scene2,.pick1,.pick2{opacity:0}
-@media(prefers-reduced-motion:no-preference){
-.scene0,.pick0{animation:p0 18s steps(1,end) infinite}
-.scene1,.pick1{animation:p1 18s steps(1,end) infinite}
-.scene2,.pick2{animation:p2 18s steps(1,end) infinite}
-.label0{animation:l0 18s steps(1,end) infinite}
-.label1{animation:l1 18s steps(1,end) infinite}
-.label2{animation:l2 18s steps(1,end) infinite}}
-@keyframes p0{0%,100%{opacity:1}33.333%,66.666%{opacity:0}}
-@keyframes p1{0%{opacity:0}33.333%{opacity:1}66.666%,100%{opacity:0}}
-@keyframes p2{0%,33.333%{opacity:0}66.666%{opacity:1}100%{opacity:0}}
-@keyframes l0{0%,100%{fill:#f58b9e}33.333%,66.666%{fill:#e8d2d8}}
-@keyframes l1{0%{fill:#e8d2d8}33.333%{fill:#f58b9e}66.666%,100%{fill:#e8d2d8}}
-@keyframes l2{0%,33.333%{fill:#e8d2d8}66.666%{fill:#f58b9e}100%{fill:#e8d2d8}}
-"""
-
-
 def build(mobile=False):
     width, height = (560, 830) if mobile else (1120, 594)
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img">',
-         '<title>Life Savers · Animated donor network walkthrough</title>',
-         '<desc>Illustrated overview, donor directory and appointment screens.</desc>',
-         f'<style>{STYLE}</style><defs><linearGradient id="hero" x2="1" y2="1"><stop stop-color="#851833"/><stop offset="1" stop-color="#d83b50"/></linearGradient>',
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" font-family="Arial,Helvetica,sans-serif">',
+         '<title>Life Savers · Donor network overview</title>',
+         '<desc>Illustrated workspace overview with donor directory and appointment features.</desc>',
+         '<defs><linearGradient id="hero" x2="1" y2="1"><stop stop-color="#851833"/><stop offset="1" stop-color="#d83b50"/></linearGradient>',
          '<radialGradient id="glow"><stop stop-color="#c34b65" stop-opacity=".42"/><stop offset="1" stop-color="#c34b65" stop-opacity="0"/></radialGradient></defs>',
          rect(1, 1, width-2, height-2, "#261b26", 22, "#67404c")]
     if mobile:
@@ -123,7 +104,7 @@ def build(mobile=False):
               text(28, 125, "Coordinate donors and donation visits.", 19, "#d8bdc5")]
         for i, label in enumerate(("Overview", "Donor directory", "Appointments")):
             x = 28+i*168
-            s += [rect(x, 151, 153, 32, "#49303b", 8), f'<g class="pick{i}">{rect(x, 151, 153, 32, "#8c3048", 8)}</g>',
+            s += [rect(x, 151, 153, 32, "#8c3048" if i == 0 else "#49303b", 8),
                   text(x+10, 172, label, 12, "#ffe2e5", 700)]
         tx, ty, scale = 25, 202, 1.02
     else:
@@ -134,14 +115,13 @@ def build(mobile=False):
               rect(52, 270, 542, 1, "#65414e")]
         for i, label in enumerate(("Review the workspace", "Browse the donor directory", "Manage donation visits")):
             y = 321+i*60
-            s += [f'<circle cx="67" cy="{y-8}" r="7" fill="#65414e"/>',
-                  f'<g class="pick{i}"><circle cx="67" cy="{y-8}" r="15" fill="#f58b9e" opacity=".2"/><circle cx="67" cy="{y-8}" r="7" fill="#f58b9e"/></g>',
-                  text(96, y, label, 24, "#f58b9e" if i == 0 else "#e8d2d8", 600, f'class="label{i}"')]
+            s += [f'<circle cx="67" cy="{y-8}" r="7" fill="{("#f58b9e" if i == 0 else "#65414e")}"/>',
+                  text(96, y, label, 24, "#f58b9e" if i == 0 else "#e8d2d8", 600)]
         s += [rect(52, 490, 542, 1, "#65414e"), text(52, 549, "Python + JavaScript", 22, "#d8bdc5"),
               text(594, 549, "SQLite", 22, "#f58b9e", 700, 'text-anchor="end"')]
         tx, ty, scale = 630, 44, .93
-    for i in range(3):
-        s.append(f'<g class="scene{i}" transform="translate({tx} {ty}) scale({scale})">{frame(i)}</g>')
+    # A single scene keeps text stable in GitHub's image renderer.
+    s.append(f'<g transform="translate({tx} {ty}) scale({scale})">{frame(0)}</g>')
     s.append("</svg>")
     return "".join(s)
 
@@ -149,5 +129,5 @@ def build(mobile=False):
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for mobile in (False, True):
-        name = "showcase-mobile.svg" if mobile else "showcase.svg"
+        name = "showcase-preview-mobile.svg" if mobile else "showcase-preview.svg"
         (OUT / name).write_text(build(mobile), encoding="utf-8")
