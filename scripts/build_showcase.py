@@ -30,7 +30,7 @@ def frame(scene):
           rect(1, 30, 111, 509, "#ffffff"), drop(7, 39, .63),
           text(36, 54, "Life Savers", 12, "#29232b", 700), text(11, 83, "WORKSPACE", 8, "#81747a", 700)]
     for i, label in enumerate(labels):
-        y = 96 + i*31 + (13 if i >= 5 else 0)
+        y = 111 + i*31 + (13 if i >= 5 else 0)
         if i == 5:
             s.append(text(11, y-6, "RESOURCES", 8, "#81747a", 700))
             y += 8
@@ -96,10 +96,16 @@ text{font-family:Arial,Helvetica,sans-serif}
 @media(prefers-reduced-motion:no-preference){
 .scene0,.pick0{animation:p0 18s steps(1,end) infinite}
 .scene1,.pick1{animation:p1 18s steps(1,end) infinite}
-.scene2,.pick2{animation:p2 18s steps(1,end) infinite}}
+.scene2,.pick2{animation:p2 18s steps(1,end) infinite}
+.label0{animation:l0 18s steps(1,end) infinite}
+.label1{animation:l1 18s steps(1,end) infinite}
+.label2{animation:l2 18s steps(1,end) infinite}}
 @keyframes p0{0%,100%{opacity:1}33.333%,66.666%{opacity:0}}
 @keyframes p1{0%{opacity:0}33.333%{opacity:1}66.666%,100%{opacity:0}}
 @keyframes p2{0%,33.333%{opacity:0}66.666%{opacity:1}100%{opacity:0}}
+@keyframes l0{0%,100%{fill:#f58b9e}33.333%,66.666%{fill:#e8d2d8}}
+@keyframes l1{0%{fill:#e8d2d8}33.333%{fill:#f58b9e}66.666%,100%{fill:#e8d2d8}}
+@keyframes l2{0%,33.333%{fill:#e8d2d8}66.666%{fill:#f58b9e}100%{fill:#e8d2d8}}
 """
 
 
@@ -128,9 +134,9 @@ def build(mobile=False):
               rect(52, 270, 542, 1, "#65414e")]
         for i, label in enumerate(("Review the workspace", "Browse the donor directory", "Manage donation visits")):
             y = 321+i*60
-            s += [f'<circle cx="67" cy="{y-8}" r="7" fill="#65414e"/>', text(96, y, label, 24, "#e8d2d8"),
-                  f'<g class="pick{i}"><circle cx="67" cy="{y-8}" r="15" fill="#f58b9e" opacity=".2"/><circle cx="67" cy="{y-8}" r="7" fill="#f58b9e"/>',
-                  text(96, y, label, 24, "#f58b9e", 700), '</g>']
+            s += [f'<circle cx="67" cy="{y-8}" r="7" fill="#65414e"/>',
+                  f'<g class="pick{i}"><circle cx="67" cy="{y-8}" r="15" fill="#f58b9e" opacity=".2"/><circle cx="67" cy="{y-8}" r="7" fill="#f58b9e"/></g>',
+                  text(96, y, label, 24, "#f58b9e" if i == 0 else "#e8d2d8", 600, f'class="label{i}"')]
         s += [rect(52, 490, 542, 1, "#65414e"), text(52, 549, "Python + JavaScript", 22, "#d8bdc5"),
               text(594, 549, "SQLite", 22, "#f58b9e", 700, 'text-anchor="end"')]
         tx, ty, scale = 630, 44, .93
