@@ -1,5 +1,9 @@
 # Life Savers
 
+<p>
+  <a href="https://hemanth632.github.io/life-savers/"><img src="./docs/demo-badge.svg" width="224" alt="Try the Life Savers interactive demo"></a>
+</p>
+
 <picture>
   <source media="(max-width: 600px)" srcset="./docs/showcase-preview-mobile.svg">
   <img src="./docs/showcase-preview.svg" width="100%" alt="Life Savers illustrated workspace overview.">
@@ -19,6 +23,12 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). No additional packages or b
 
 The first run creates a SQLite database with fictional sample records. Stop the server and remove the local database file to restore the original sample data on the next start.
 
+## Interactive demo
+
+The [browser demo](https://hemanth632.github.io/life-savers/) runs without installation. Explore the directory, create sample requests and visits, and review donation history. Changes stay in browser storage. Use **Reset sample data** in the sidebar to start again. The demo does not send records to a server.
+
+To rebuild the published static files after changing the application, run `python scripts/build_demo.py`. The browser adapter lives in `demo/adapter.js`. GitHub Pages serves the `docs/` directory.
+
 ## Features
 
 - **Overview** shows current workspace totals, recent requests and upcoming visits.
@@ -37,6 +47,7 @@ This is a local educational prototype. All seeded people, hospitals, centers, ad
 
 ```sh
 python -m unittest discover -s tests -v
+node --test demo/adapter.test.cjs
 ```
 
 The tests exercise seed repeatability, registration, booking, duplicate prevention, request status changes, input validation and the HTTP form flow. See [project documentation](docs/project-plan.md) for scope, planning, architecture, diagrams and manual test cases.

@@ -56,6 +56,7 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("visible"), 3000);
 }
 async function api(path, method = "GET", data) {
+  if (window.lifeSaversDemo) return window.lifeSaversDemo.request(path, method, data);
   const res = await fetch(path, {method, headers: data ? {"Content-Type":"application/json"} : {}, body: data ? JSON.stringify(data) : undefined});
   const result = await res.json();
   if (!res.ok) throw new Error(result.error || "Unable to complete the action.");

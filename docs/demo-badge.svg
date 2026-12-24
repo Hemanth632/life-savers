@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="40" viewBox="0 0 224 40" role="img">
+  <title>Try the Life Savers interactive demo</title>
+  <rect x="1" y="1" width="222" height="38" rx="9" fill="#c72b46" stroke="#e97083"/>
+  <circle cx="21" cy="20" r="12" fill="#fff0f1"/>
+  <path d="m18 14 9 6-9 6Z" fill="#a31e38"/>
+  <text x="42" y="25" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#fff">Try the interactive demo</text>
+  <path d="M207 15h6v6m0-6-8 8" fill="none" stroke="#ffe2e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

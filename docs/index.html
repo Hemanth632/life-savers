@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f2">
+  <title>Life Savers · Donor network</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script src="./demo-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Life Savers home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3C15 10 8 17 8 25a12 12 0 0 0 24 0C32 17 25 10 20 3Z" fill="currentColor"/><path d="M18 16h4v5h5v4h-5v5h-4v-5h-5v-4h5z" fill="#c82c47"/></svg>
+        </span>
+        <span><strong>Life Savers</strong><small>Donor network</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="main-nav" aria-label="Workspace navigation"></nav>
+      <div class="side-label resources-label">RESOURCES</div>
+      <nav id="resource-nav" aria-label="Resources"></nav>
+      <div class="side-bottom">
+        <div class="demo-card"><span class="demo-dot"></span><span><strong>Demo workspace</strong><small>Sample data · Browser only</small></span></div>
+        <button class="demo-reset" id="reset-demo">Reset sample data</button>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="current-page">Overview</strong></div>
+        <div class="top-actions"><span class="demo-label">Interactive demo</span><span class="today" id="today"></span><button class="button primary" data-action="register"><span class="button-plus">+</span> Register donor</button></div>
+      </header>
+      <div class="demo-notice">Use fictional data only. Visits and requests are for demonstration.</div>
+      <main id="content" tabindex="-1"><p class="loading">Loading workspace…</p></main>
+      <footer class="page-footer">Life Savers <span>·</span> Community coordination demo</footer>
+    </div>
+  </div>
+  <dialog id="form-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><div><div class="eyebrow">WORKSPACE ACTION</div><h2 id="dialog-title"></h2></div><button class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></div>
+    <form id="action-form"></form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
